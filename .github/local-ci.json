@@ -1,0 +1,17 @@
+{
+  "notes": [
+    "Local merge gate: the same checks as .github/workflows/ci.yml."
+  ],
+  "steps": [
+    {
+      "name": "html-validate",
+      "type": "command",
+      "argv": ["npx", "--yes", "html-validate@11.16.0", "--config", ".htmlvalidate.json", "index.html"]
+    },
+    {
+      "name": "privacy-ads-disclosure",
+      "type": "command",
+      "argv": ["python", "tools/check-privacy.py"]
+    }
+  ]
+}
